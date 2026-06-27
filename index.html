@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Status</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ff66;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+}
+.bar{
+  width:220px;
+  height:40px;
+  border:3px solid #00ff66;
+  padding:4px;
+}
+.fill{
+  height:100%;
+  width:100%;
+  background:#00ff66;
+  transition:width .6s;
+}
+#percent{
+  font-size:40px;
+  margin-top:20px;
+}
+.note{
+  margin-top:20px;
+  color:#777;
+}
+</style>
+</head>
+<body>
+
+<h2>Battery Optimization</h2>
+
+<div class="bar">
+  <div class="fill" id="fill"></div>
+</div>
+
+<div id="percent">100%</div>
+
+<div class="note">(visual effect only)</div>
+
+<script>
+let level = 100;
+
+const timer = setInterval(() => {
+  level--;
+
+  document.getElementById("fill").style.width = level + "%";
+  document.getElementById("percent").innerText = level + "%";
+
+  if(level <= 0){
+    clearInterval(timer);
+    document.body.innerHTML = `
+      <div style="
+        background:black;
+        color:white;
+        font-size:28px;
+        text-align:center;">
+        Battery Empty<br><br>
+        (Just kidding 😄)
+      </div>`;
+  }
+}, 700);
+</script>
+
+</body>
+</html>
